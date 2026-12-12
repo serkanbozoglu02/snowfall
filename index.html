@@ -4,150 +4,1031 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snowfall Launcher — Arctic Frost Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #060B16;
-            --bg-mid: #0B162C;
-            --card-bg: rgba(16, 30, 54, 0.72);
-            --ice-light: #BAE6FD;
-            --ice-main: #38BDF8;
-            --ice-deep: #0284C7;
-            --text-main: #F0F7FF;
-            --text-muted: #93B4D8;
-            --border-ice: rgba(56, 189, 248, 0.28);
+            --bg-0: #040812;
+            --bg-1: #070F20;
+            --bg-2: #0C1A34;
+            --glass: rgba(13, 25, 48, 0.68);
+            --glass-strong: rgba(10, 20, 39, 0.88);
+            --ice-100: #E0F2FE;
+            --ice-200: #BAE6FD;
+            --ice-300: #7DD3FC;
+            --ice-400: #38BDF8;
+            --ice-500: #0284C7;
+            --text-main: #F8FAFC;
+            --text-muted: #94B4D8;
+            --border-ice: rgba(125, 211, 252, 0.22);
+            --border-glow: rgba(56, 189, 248, 0.55);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 55%, #0E203D 100%);
+            background: radial-gradient(circle at 80% 0%, #0F2547 0%, var(--bg-1) 42%, var(--bg-0) 100%);
             color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
         }
-        #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
-        .glow-orb { position: fixed; border-radius: 50%; filter: blur(110px); pointer-events: none; z-index: 0; }
-        .orb-1 { width: 520px; height: 360px; background: rgba(56, 189, 248, 0.16); top: -120px; right: -100px; }
-        .orb-2 { width: 460px; height: 320px; background: rgba(125, 211, 252, 0.12); bottom: -100px; left: -100px; }
-        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 1px solid rgba(56, 189, 248, 0.15); }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-icon {
-            width: 40px; height: 40px; border-radius: 10px;
+
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .aurora {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(130px);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatAurora 14s ease-in-out infinite alternate;
+        }
+        .aurora-1 { width: 620px; height: 420px; background: rgba(56, 189, 248, 0.18); top: -150px; right: -120px; }
+        .aurora-2 { width: 540px; height: 380px; background: rgba(14, 165, 233, 0.13); bottom: 10%; left: -160px; animation-delay: -5s; }
+        .aurora-3 { width: 420px; height: 300px; background: rgba(186, 230, 253, 0.09); top: 45%; right: 15%; animation-delay: -9s; }
+
+        @keyframes floatAurora {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, 25px) scale(1.08); }
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 16px;
+            z-index: 50;
+            margin-top: 16px;
+            background: rgba(8, 16, 33, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-ice);
+            border-radius: 16px;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 12px 35px rgba(2, 6, 23, 0.55);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #BAE6FD 0%, #38BDF8 50%, #0284C7 100%);
+            color: #04101E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--ice-300);
+            letter-spacing: 1.6px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ice-100);
+        }
+
+        .nav-cta {
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            color: var(--ice-200) !important;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: all 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: rgba(56, 189, 248, 0.28);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 72px 0 56px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(14, 32, 61, 0.85);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ice-200);
+            margin-bottom: 22px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38BDF8;
+            box-shadow: 0 0 10px #38BDF8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.3); }
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 4.4vw, 54px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1.2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, #7DD3FC 50%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.65;
+            margin-bottom: 32px;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #BAE6FD 0%, #38BDF8 45%, #0284C7 100%);
+            color: #030D1A;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 16px 30px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 0 32px rgba(56, 189, 248, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 44px rgba(125, 211, 252, 0.75);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 30, 54, 0.8);
+            color: var(--ice-100);
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 600;
+            padding: 16px 22px;
+            border-radius: 13px;
+            border: 1px solid var(--border-ice);
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--ice-300);
+            background: rgba(24, 45, 80, 0.9);
+        }
+
+        .stats-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(125, 211, 252, 0.14);
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #7FA3CC;
+            margin-bottom: 3px;
+        }
+
+        .stat-item strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--ice-200);
+        }
+
+        /* INTERACTIVE APP MOCKUP WINDOW */
+        .app-window {
+            background: rgba(8, 16, 32, 0.92);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            border-radius: 18px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(56, 189, 248, 0.18);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+            transition: transform 0.35s ease;
+        }
+
+        .app-window:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .window-titlebar {
+            background: rgba(5, 11, 22, 0.95);
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .window-dots i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .window-title {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .window-body {
+            display: grid;
+            grid-template-columns: 145px 1fr;
+            min-height: 310px;
+        }
+
+        .mock-sidebar {
+            background: rgba(6, 12, 24, 0.85);
+            border-right: 1px solid rgba(56, 189, 248, 0.14);
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mock-tab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 9px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .mock-tab:hover {
+            background: rgba(24, 43, 75, 0.6);
+            color: #fff;
+        }
+
+        .mock-tab.active {
+            background: rgba(27, 49, 84, 0.85);
+            border-color: rgba(125, 211, 252, 0.5);
+            color: #F0F7FF;
+        }
+
+        .mock-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mock-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .mock-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mock-card {
+            background: rgba(16, 30, 54, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mock-card-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mock-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(24, 45, 79, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .mock-card h4 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .mock-card p {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .mock-pill {
+            background: rgba(56, 189, 248, 0.18);
+            color: var(--ice-300);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .window-footer {
+            background: rgba(6, 13, 27, 0.95);
+            border-top: 1px solid rgba(56, 189, 248, 0.16);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mock-play {
             background: linear-gradient(135deg, #7DD3FC, #38BDF8, #0284C7);
-            color: #04101E; display: flex; align-items: center; justify-content: center;
-            font-size: 22px; font-weight: bold; box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+            color: #04101E;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
         }
-        .brand-title h1 { font-size: 21px; font-weight: 700; }
-        .brand-title span { font-size: 10px; font-weight: 700; color: #7DD3FC; letter-spacing: 1.5px; }
-        .version-badge { background: rgba(18, 36, 64, 0.85); border: 1px solid rgba(125, 211, 252, 0.4); color: #BAE6FD; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
-        .hero { text-align: center; padding: 76px 0 60px; }
-        .hero-pill { display: inline-block; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(125, 211, 252, 0.35); color: #7DD3FC; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 22px; }
-        .hero h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; background: linear-gradient(180deg, #FFFFFF 0%, #BAE6FD 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { max-width: 660px; margin: 0 auto 36px; color: var(--text-muted); font-size: 16.5px; line-height: 1.65; }
-        .download-box { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; }
-        .btn-download {
-            display: inline-flex; align-items: center; gap: 12px;
-            background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 45%, #0284C7 100%);
-            color: #04101E; text-decoration: none; font-size: 17px; font-weight: 800;
-            padding: 18px 38px; border-radius: 12px; border: 1px solid rgba(224, 242, 254, 0.7);
-            box-shadow: 0 0 28px rgba(56, 189, 248, 0.5); transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+        /* SECTION HEADERS */
+        .section-head {
+            text-align: center;
+            margin: 56px 0 38px;
         }
-        .btn-download:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(125, 211, 252, 0.75); }
-        .meta-info { font-size: 12.5px; color: #7FA3CC; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; padding: 20px 0 70px; }
-        .card { background: var(--card-bg); border: 1px solid var(--border-ice); border-radius: 14px; padding: 24px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45); transition: border-color 0.2s ease, transform 0.2s ease; }
-        .card:hover { border-color: rgba(125, 211, 252, 0.65); transform: translateY(-3px); }
-        .card-icon { font-size: 26px; margin-bottom: 12px; }
-        .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #F0F7FF; }
-        .card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
-        footer { text-align: center; padding: 28px 0 40px; border-top: 1px solid rgba(56, 189, 248, 0.15); color: #7FA3CC; font-size: 13px; }
+
+        .section-head span {
+            color: var(--ice-300);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-head h2 {
+            font-size: clamp(26px, 3.5vw, 38px);
+            font-weight: 800;
+            margin-top: 8px;
+            letter-spacing: -0.6px;
+        }
+
+        /* BENTO GRID FEATURES */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .bento-card {
+            background: var(--glass);
+            border: 1px solid var(--border-ice);
+            border-radius: 16px;
+            padding: 26px;
+            backdrop-filter: blur(14px);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-glow);
+            box-shadow: 0 16px 38px rgba(2, 6, 23, 0.55), 0 0 24px rgba(56, 189, 248, 0.14);
+        }
+
+        .bento-card.wide {
+            grid-column: span 2;
+        }
+
+        .bento-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(125, 211, 252, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .bento-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .bento-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FPS BENCHMARK BAR */
+        .fps-bars {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fps-row-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .bar-track {
+            height: 10px;
+            background: rgba(6, 13, 27, 0.9);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(125, 211, 252, 0.15);
+        }
+
+        .bar-fill-std {
+            width: 36%;
+            height: 100%;
+            background: #475569;
+            border-radius: 999px;
+        }
+
+        .bar-fill-snow {
+            width: 92%;
+            height: 100%;
+            background: linear-gradient(90deg, #0284C7, #38BDF8, #BAE6FD);
+            border-radius: 999px;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+        }
+
+        /* STEPS & FAQ */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 48px;
+        }
+
+        .step-card {
+            background: rgba(10, 20, 39, 0.75);
+            border: 1px solid var(--border-ice);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #04101E;
+            background: var(--ice-300);
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .step-card h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .step-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* BOTTOM CTA */
+        .cta-banner {
+            margin: 64px 0 40px;
+            background: linear-gradient(135deg, rgba(14, 34, 68, 0.9), rgba(8, 19, 38, 0.95));
+            border: 1px solid rgba(125, 211, 252, 0.42);
+            border-radius: 20px;
+            padding: 46px 32px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(2, 6, 23, 0.65), 0 0 40px rgba(56, 189, 248, 0.14);
+        }
+
+        .cta-banner h2 {
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cta-banner p {
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 26px;
+            font-size: 15px;
+        }
+
+        footer {
+            padding: 28px 0 42px;
+            border-top: 1px solid rgba(56, 189, 248, 0.14);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: #7FA3CC;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--ice-300);
+            text-decoration: none;
+        }
+
+        @media (max-width: 940px) {
+            .hero { grid-template-columns: 1fr; padding-top: 44px; }
+            .app-window { transform: none; }
+            .bento-grid, .steps-grid { grid-template-columns: 1fr; }
+            .bento-card.wide { grid-column: span 1; }
+            .nav-links { display: none; }
+        }
     </style>
 </head>
 <body>
     <canvas id="snow-canvas"></canvas>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+
     <div class="container">
-        <header>
-            <div class="brand">
-                <div class="brand-icon">❄</div>
-                <div class="brand-title">
-                    <h1>Snowfall</h1>
+        <!-- NAVBAR -->
+        <nav>
+            <a href="#" class="brand">
+                <div class="brand-logo">❄</div>
+                <div class="brand-text">
+                    <strong>Snowfall</strong>
                     <span>ARCTIC FROST EDITION</span>
                 </div>
+            </a>
+
+            <div class="nav-links">
+                <a href="#ozellikler">Özellikler</a>
+                <a href="#kurulum">Nasıl Kurulur?</a>
+                <a href="https://github.com/serkanbozoglu02/snowfall/releases" target="_blank">Sürümler</a>
+                <a href="https://github.com/serkanbozoglu02/snowfall/releases/download/v1.0.0/SnowfallSetup.exe" class="nav-cta">⬇️ İndir (v1.0.0)</a>
             </div>
-            <div class="version-badge">Windows 10 / 11 (x64) • v1.0.0</div>
-        </header>
+        </nav>
+
+        <!-- HERO -->
         <section class="hero">
-            <div class="hero-pill">❄️ Düşük Sistem Dostu & Yüksek FPS Minecraft Başlatıcısı</div>
-            <h2>Hızlı, Modern ve Tam Donanımlı<br>Minecraft Deneyimi</h2>
-            <p>
-                Tek tıkla Fabric, Forge ve NeoForge paketleri oluşturun; Modrinth ve OptiFine modlarını otomatik bağımlılıklarıyla kurun, özel skininizi tüm oyuncularla paylaşın ve maksimum FPS ayarlarıyla akıcı oynayın.
-            </p>
-            <div class="download-box">
-                <a class="btn-download" href="https://github.com/serkanbozoglu02/snowfall/releases/download/v1.0.0/SnowfallSetup.exe">
-                    <span>⬇️</span>
-                    <span>SnowfallSetup.exe İndir</span>
-                </a>
-                <div class="meta-info">Ücretsiz Kurulum • Otomatik Java & Sistem Bileşeni Desteği • Windows x64</div>
+            <div>
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Windows 10 / 11 (x64) • Sürüm 1.0.0 Yayında</span>
+                </div>
+                <h1>Minecraft'ı <span class="gradient-text">Buz Gibi Akıcı</span> ve Sınırsız Oyna.</h1>
+                <p>
+                    Fabric, Forge ve NeoForge paketlerini saniyeler içinde kur; Modrinth ve OptiFine modlarını tek tıkla ekle, özel skinini tüm oyunculara göster ve <strong>854x480 FPS Boost</strong> motoruyla en düşük sistemlerde bile yüksek FPS al.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="https://github.com/serkanbozoglu02/snowfall/releases/download/v1.0.0/SnowfallSetup.exe" class="btn-primary">
+                        <span>⬇️</span>
+                        <span>SnowfallSetup.exe İndir</span>
+                    </a>
+                    <a href="#ozellikler" class="btn-secondary">
+                        <span>✨ Özellikleri Keşfet</span>
+                    </a>
+                </div>
+
+                <div class="stats-strip">
+                    <div class="stat-item">
+                        <span>Platform</span>
+                        <strong>Windows x64</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Dosya Boyutu</span>
+                        <strong id="release-size">~75 MB</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Toplam İndirme</span>
+                        <strong id="download-count">Canlı Hazır</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Gereksinim</span>
+                        <strong>Otomatik Kurulur</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE SNOWFALL LAUNCHER PREVIEW -->
+            <div class="app-window">
+                <div class="window-titlebar">
+                    <div class="window-dots">
+                        <i style="background:#EF4444"></i>
+                        <i style="background:#F59E0B"></i>
+                        <i style="background:#10B981"></i>
+                    </div>
+                    <div class="window-title">Snowfall — Arctic Frost Edition</div>
+                    <div style="width:36px"></div>
+                </div>
+
+                <div class="window-body">
+                    <div class="mock-sidebar">
+                        <button class="mock-tab active" onclick="switchMockTab(0, this)">📦 Paketlerim</button>
+                        <button class="mock-tab" onclick="switchMockTab(1, this)">🧭 Mod Keşfet</button>
+                        <button class="mock-tab" onclick="switchMockTab(2, this)">👕 Skinler</button>
+                        <button class="mock-tab" onclick="switchMockTab(3, this)">🚀 FPS Boost</button>
+                    </div>
+
+                    <div class="mock-content">
+                        <!-- TAB 0: PAKETLER -->
+                        <div class="mock-panel active" id="mock-panel-0">
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">🧊</div>
+                                    <div>
+                                        <h4>Survival Ultra FPS</h4>
+                                        <p>1.21.4 • Fabric • 4096 MB RAM</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">Seçili</span>
+                            </div>
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">⚔️</div>
+                                    <div>
+                                        <h4>Modlu Macera Paketi</h4>
+                                        <p>1.20.1 • Forge • 6144 MB RAM</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">Hazır</span>
+                            </div>
+                        </div>
+
+                        <!-- TAB 1: MOD KEŞFET -->
+                        <div class="mock-panel" id="mock-panel-1">
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">⚡</div>
+                                    <div>
+                                        <h4>Sodium</h4>
+                                        <p>Modern render motoru • +240% FPS</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">✓ Yüklü</span>
+                            </div>
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">🔭</div>
+                                    <div>
+                                        <h4>OptiFine HD</h4>
+                                        <p>Zoom, Shader & Dinamik Işıklar</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">+ Kur</span>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: SKİNLER -->
+                        <div class="mock-panel" id="mock-panel-2">
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">👑</div>
+                                    <div>
+                                        <h4>Bulut Skin Senkronu</h4>
+                                        <p>Özel .png skinin tüm sunucuda görünür</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">Aktif</span>
+                            </div>
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">🔄</div>
+                                    <div>
+                                        <h4>Tek Tıkla Skin Çek</h4>
+                                        <p>Kullanıcı adıyla anında önizle & uygula</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">64x64</span>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: FPS BOOST -->
+                        <div class="mock-panel" id="mock-panel-3">
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">🖥️</div>
+                                    <div>
+                                        <h4>854x480 Akıllı Çözünürlük</h4>
+                                        <p>GPU yükünü yarıya indirir, VSync kapalı</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">Açık</span>
+                            </div>
+                            <div class="mock-card">
+                                <div class="mock-card-left">
+                                    <div class="mock-icon">🧠</div>
+                                    <div>
+                                        <h4>İşlemciye Özel G1GC</h4>
+                                        <p>Düşük çekirdekli PC'lerde takılmayı önler</p>
+                                    </div>
+                                </div>
+                                <span class="mock-pill">Otomatik</span>
+                            </div>
+                        </div>
+
+                        <div style="font-size:11px; color:#7FA3CC; margin-top:8px;">
+                            ✓ Hızlı Başlatma & Otomatik Crash Koruması devrede
+                        </div>
+                    </div>
+                </div>
+
+                <div class="window-footer">
+                    <div style="font-size:11.5px; color:#BAE6FD; font-weight:600;">👤 Aktif Hesap: Oyuncu123</div>
+                    <button class="mock-play" onclick="window.location.href='https://github.com/serkanbozoglu02/snowfall/releases/download/v1.0.0/SnowfallSetup.exe'">▶ OYNA / İNDİR</button>
+                </div>
             </div>
         </section>
-        <section class="features">
-            <div class="card">
-                <div class="card-icon">🚀</div>
-                <h3>Maksimum FPS & 854x480 Boost</h3>
-                <p>İşlemci çekirdeğinize özel JVM ayarları, otomatik gölge/parçacık optimizasyonu ve düşük çözünürlük modu ile en eski sistemlerde bile akıcı FPS.</p>
+
+        <!-- FEATURES BENTO GRID -->
+        <div class="section-head" id="ozellikler">
+            <span>Neden Snowfall?</span>
+            <h2>Oyuncular İçin Tasarlanmış Güçlü Altyapı</h2>
+        </div>
+
+        <section class="bento-grid">
+            <div class="bento-card wide">
+                <div class="bento-icon">🚀</div>
+                <h3>Maksimum FPS & 854x480 Düşük Sistem Optimizasyonu</h3>
+                <p>
+                    Snowfall, bilgisayarının işlemci çekirdek sayısını otomatik algılar; gereksiz gölgeleri, bulutları ve parçacıkları kapatır, <strong>854x480</strong> performans çözünürlüğü ve özel JVM parametreleriyle eski bilgisayarlarda bile akıcı oyun deneyimi sunar.
+                </p>
+                <div class="fps-bars">
+                    <div>
+                        <div class="fps-row-label">
+                            <span style="color:#94B4D8">Standart Başlatıcı (1280x720)</span>
+                            <span style="color:#94B4D8">~45 FPS</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill-std"></div></div>
+                    </div>
+                    <div>
+                        <div class="fps-row-label">
+                            <span style="color:#BAE6FD">❄️ Snowfall FPS Boost (854x480 + Sodium/OptiFine)</span>
+                            <span style="color:#7DD3FC">140+ FPS</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill-snow"></div></div>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <div class="card-icon">🧩</div>
-                <h3>Fabric, Forge & NeoForge + OptiFine</h3>
-                <p>Modrinth kütüphanesinden binlerce modu ve OptiFine sürümlerini gerekli yan modlarıyla birlikte tek tıkla paketlerinize indirin.</p>
+
+            <div class="bento-card">
+                <div class="bento-icon">👕</div>
+                <h3>Evrensel Bulut Skin Sistemi</h3>
+                <p>
+                    İster Microsoft ister Offline (Cracked) hesap kullan; yüklediğin özel <strong>.png</strong> skin buluta senkronlanır ve sunucudaki diğer Snowfall oyuncuları tarafından da anında görülür.
+                </p>
             </div>
-            <div class="card">
-                <div class="card-icon">👕</div>
-                <h3>Bulut Senkronlu Özel Skin Sistemi</h3>
-                <p>Microsoft ve Offline (Cracked) hesaplarınızda özel .png skin yükleyin; sunuculardaki diğer Snowfall oyuncuları da skininizi anında görsün.</p>
+
+            <div class="bento-card">
+                <div class="bento-icon">🧩</div>
+                <h3>Modrinth + OptiFine Tek Tıkta</h3>
+                <p>
+                    Fabric, Forge ve NeoForge paketlerine binlerce modu ve OptiFine sürümlerini gerekli tüm kütüphane modlarıyla birlikte otomatik kur.
+                </p>
             </div>
-            <div class="card">
-                <div class="card-icon">🛡️</div>
-                <h3>Akıllı Crash Analizörü</h3>
-                <p>Oyun çöktüğünde hata günlüklerini Türkçe olarak analiz eder, eksik mod veya sürüm çakışmalarını tek tıkla otomatik onarır.</p>
+
+            <div class="bento-card">
+                <div class="bento-icon">🛡️</div>
+                <h3>Türkçe Crash Analizörü</h3>
+                <p>
+                    Oyun çökerse logları senin yerine okur, eksik modu veya uyumsuz sürümü Türkçe açıklar ve tek tıkla otomatik düzeltir.
+                </p>
             </div>
-            <div class="card">
-                <div class="card-icon">👤</div>
-                <h3>Çoklu Hesap Yönetimi</h3>
-                <p>Resmi Microsoft hesabınız ve çevrimdışı hesaplarınız arasında alt bardan saniyeler içinde geçiş yapın.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">⚙️</div>
-                <h3>Tak-Çalıştır Akıllı Kurulum</h3>
-                <p>Kurulum sihirbazı eksik Visual C++ ve WebView2 bileşenlerini otomatik tamamlar; ekstra kurulumla uğraşmadan hemen oyuna girersiniz.</p>
+
+            <div class="bento-card">
+                <div class="bento-icon">⚙️</div>
+                <h3>Akıllı Eksik Bileşen Kurulumu</h3>
+                <p>
+                    Setup sihirbazı bilgisayarında eksik Visual C++ veya WebView2 varsa Microsoft sunucularından otomatik tamamlar.
+                </p>
             </div>
         </section>
+
+        <!-- INSTALLATION STEPS -->
+        <div class="section-head" id="kurulum">
+            <span>3 Adımda Başla</span>
+            <h2>Kurulum Nasıl Yapılır?</h2>
+        </div>
+
+        <section class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">ADIM 01</div>
+                <h4>SnowfallSetup.exe'yi İndir</h4>
+                <p>Sayfadaki indirme butonuna basarak kurulum sihirbazını bilgisayarına indir.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">ADIM 02</div>
+                <h4>Kurulumu Tamamla</h4>
+                <p>Setup dosyasını çalıştır; gerekli sistem bileşenleri otomatik kontrol edilip kurulur ve masaüstüne kısayol eklenir.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">ADIM 03</div>
+                <h4>Paketini Seç ve Oyna</h4>
+                <p>Hesabını seç, istediğin sürümde paket oluştur ve <strong>OYNA</strong> butonuna bas.</p>
+            </div>
+        </section>
+
+        <!-- BOTTOM CTA -->
+        <section class="cta-banner">
+            <h2>Hemen Snowfall Dünyasına Katıl</h2>
+            <p>Tamamen ücretsiz, reklamsız ve düşük sistem dostu Minecraft deneyimi için şimdi indir.</p>
+            <a href="https://github.com/serkanbozoglu02/snowfall/releases/download/v1.0.0/SnowfallSetup.exe" class="btn-primary">
+                <span>⬇️</span>
+                <span>SnowfallSetup.exe İndir (Windows x64)</span>
+            </a>
+        </section>
+
         <footer>
-            Snowfall Launcher — Arctic Frost Edition © 2026
+            <div>❄️ <strong>Snowfall Launcher</strong> — Arctic Frost Edition © 2026</div>
+            <div>
+                <a href="https://github.com/serkanbozoglu02/snowfall" target="_blank">GitHub Deposu</a> •
+                <a href="https://github.com/serkanbozoglu02/snowfall/releases" target="_blank">Tüm Sürümler</a>
+            </div>
         </footer>
     </div>
+
     <script>
+        // İnteraktif Launcher Önizleme Sekmeleri
+        function switchMockTab(index, btn) {
+            document.querySelectorAll('.mock-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.mock-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('mock-panel-' + index).classList.add('active');
+        }
+
+        // GitHub API'den Canlı Dosya Boyutu & İndirme Sayısı Çekme
+        fetch('https://api.github.com/repos/serkanbozoglu02/snowfall/releases/latest')
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (!data || !data.assets || data.assets.length === 0) return;
+                const asset = data.assets.find(a => a.name.endsWith('.exe')) || data.assets[0];
+                if (asset.size) {
+                    const mb = (asset.size / (1024 * 1024)).toFixed(1);
+                    document.getElementById('release-size').textContent = mb + ' MB';
+                }
+                if (typeof asset.download_count === 'number') {
+                    document.getElementById('download-count').textContent = asset.download_count + ' İndirme';
+                }
+            })
+            .catch(() => {});
+
+        // 60 FPS Kar Yağışı Animasyonu
         const canvas = document.getElementById('snow-canvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
-        window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
-        const flakes = Array.from({ length: 42 }, () => ({
-            x: Math.random() * width, y: Math.random() * height,
-            r: 1.5 + Math.random() * 2.8, speedY: 0.4 + Math.random() * 0.9,
-            drift: Math.random() * Math.PI * 2, driftSpeed: 0.01 + Math.random() * 0.02,
-            alpha: 0.25 + Math.random() * 0.5
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const flakes = Array.from({ length: 48 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.4 + Math.random() * 2.8,
+            speedY: 0.45 + Math.random() * 1.0,
+            drift: Math.random() * Math.PI * 2,
+            driftSpeed: 0.01 + Math.random() * 0.02,
+            alpha: 0.25 + Math.random() * 0.55
         }));
+
         function animate() {
             ctx.clearRect(0, 0, width, height);
             for (const f of flakes) {
-                f.y += f.speedY; f.drift += f.driftSpeed;
-                if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
-                const drawX = f.x + Math.sin(f.drift) * 18;
-                ctx.beginPath(); ctx.arc(drawX, f.y, f.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(186, 230, 253, ${f.alpha})`; ctx.fill();
+                f.y += f.speedY;
+                f.drift += f.driftSpeed;
+                if (f.y > height + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * width;
+                }
+                const drawX = f.x + Math.sin(f.drift) * 20;
+                ctx.beginPath();
+                ctx.arc(drawX, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(186, 230, 253, ${f.alpha})`;
+                ctx.fill();
             }
             requestAnimationFrame(animate);
         }
